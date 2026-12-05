@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://jisixux7idai"]
 
+[ext_resource type="Script" uid="uid://c3sarti4q57ta" path="res://scripts/bird.gd" id="1_3po83"]
 [ext_resource type="Texture2D" uid="uid://dgvkml77x8oga" path="res://Assets/Flappy Bird Assets/Player/StyleBird1/Bird1-2.png" id="1_kqhkv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3po83"]
@@ -42,6 +43,7 @@ animations = [{
 radius = 6.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1564725641]
+script = ExtResource("1_3po83")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1992475538]
 sprite_frames = SubResource("SpriteFrames_ogq8d")
