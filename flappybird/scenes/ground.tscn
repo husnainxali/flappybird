@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c0oi8rm1gxe3x"]
+
+[ext_resource type="Script" uid="uid://k8y1gkneoclk" path="res://scripts/ground.gd" id="1_mi8v4"]
+[ext_resource type="Texture2D" uid="uid://y6vyp6so3eqt" path="res://Assets/Flappy Bird Assets/Tiles/Style 1/SimpleStyle1.png" id="1_pybca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq8d"]
+size = Vector2(1792, 125)
+
+[node name="ground" type="Area2D" unique_id=792133244]
+script = ExtResource("1_mi8v4")
+
+[node name="SimpleStyle1" type="Sprite2D" parent="." unique_id=1563883311]
+position = Vector2(130, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle2" type="Sprite2D" parent="." unique_id=2101917635]
+position = Vector2(385, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle3" type="Sprite2D" parent="." unique_id=404279199]
+position = Vector2(640, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle4" type="Sprite2D" parent="." unique_id=157223255]
+position = Vector2(896, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle5" type="Sprite2D" parent="." unique_id=162994195]
+position = Vector2(1152, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle6" type="Sprite2D" parent="." unique_id=1782422445]
+position = Vector2(1407, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="SimpleStyle7" type="Sprite2D" parent="." unique_id=712852120]
+position = Vector2(1663, 876)
+scale = Vector2(4, 4)
+texture = ExtResource("1_pybca")
+region_enabled = true
+region_rect = Rect2(0, 80.54997, 64.18541, 31.450027)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=461343481]
+visible = false
+position = Vector2(898, 877.5)
+shape = SubResource("RectangleShape2D_ogq8d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
