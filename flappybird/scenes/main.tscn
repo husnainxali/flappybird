@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://y6jqol4bjoul"]
 
 [ext_resource type="PackedScene" uid="uid://jisixux7idai" path="res://scenes/bird.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://n6p2hea2d5ho" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://ccv8g0ff6w12n" path="res://Assets/Flappy Bird Assets/Background/Background7.png" id="2_0wfyh"]
 
 [node name="Main" type="Node" unique_id=2066947984]
+script = ExtResource("1_sugp2")
 
-[node name="CharacterBody2D" parent="." unique_id=1564725641 instance=ExtResource("1_o5qli")]
-position = Vector2(442, 255)
-scale = Vector2(3, 3)
+[node name="Background7" type="Sprite2D" parent="." unique_id=390899247]
+position = Vector2(432.5, 467.5)
+scale = Vector2(3.3632813, 3.6210938)
+texture = ExtResource("2_0wfyh")
+
+[node name="bird" parent="." unique_id=1564725641 instance=ExtResource("1_o5qli")]

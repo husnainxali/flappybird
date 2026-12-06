@@ -1,25 +1,40 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const Gravity : int = 1000
 
+const Max_val : int = 600
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+var Flap_speed = -600
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+var Flying: bool = false
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+var Falling : bool = false
+
+var start_pos = Vector2(100,400)
+
+func _ready() :
+	reset()
+func reset():
+	Falling = false
+	Flying = false
+	position=start_pos
+	set_rotation(0)
+
+func _physics_process(delta):
+	if Flying or Falling :
+		velocity.y += Gravity * delta
+		if velocity.y > Max_val:
+			velocity.y = Max_val
+		if Flying:
+				set_rotation(deg_to_rad(velocity.y * 0.05))
+				%AnimatedSprite2D.play()
+		elif Falling:
+			set_rotation(PI/2)
+			%AnimatedSprite2D.stop()
+		move_and_collide(velocity * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
+		%AnimatedSprite2D.stop()
+		
+func flap():
+		velocity.y = Flap_speed
