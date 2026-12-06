@@ -44,4 +44,4 @@ func _process(delta):
 		
 		if scroll >= screen_size.x:
 			scroll = 0 
-		$ground.position.x = -scroll
+	$ground.position.x = -scroll
