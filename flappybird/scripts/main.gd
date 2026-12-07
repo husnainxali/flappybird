@@ -1,4 +1,5 @@
 extends Node
+@export var pipe_scene : PackedScene
 var game_running : bool
 var game_over : bool
 var scroll
@@ -13,6 +14,7 @@ const pipe_range : int = 200
 
 func _ready():
 	screen_size = get_window().size
+	ground_height = $ground.get_node("SimpleStyle1").texture.get_height()
 	new_game()
 
 func new_game():
@@ -37,6 +39,7 @@ func start_game():
 	game_running = true
 	$bird.Flying = true
 	$bird.flap()
+	$pipeTimer.start()
 	
 func _process(delta):
 	if game_running:
@@ -45,3 +48,20 @@ func _process(delta):
 		if scroll >= screen_size.x:
 			scroll = 0 
 	$ground.position.x = -scroll
+	
+	for pipe in pipes:
+		pipe.position.x -= screoll_speed 
+
+func _on_pipe_timer_timeout():
+	generate_pipes()
+	
+func generate_pipes():
+	var pipe = pipe_scene.instantiate()
+	pipe.position.x = screen_size.x + Pipe_delay
+	pipe.position.y = (screen_size.y - ground_height)/2 + randi_range(-pipe_range,pipe_range)
+	pipe.hit.connect(bird_hit)
+	add_child(pipe)
+	pipes.append(pipe)
+	
+func bird_hit():
+	pass
