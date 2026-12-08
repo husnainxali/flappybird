@@ -16,7 +16,7 @@ scale = Vector2(3.3632813, 3.6210938)
 texture = ExtResource("2_0wfyh")
 
 [node name="bird" parent="." unique_id=1564725641 instance=ExtResource("1_o5qli")]
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 
 [node name="ground" parent="." unique_id=792133244 instance=ExtResource("4_jyhfs")]
 z_index = 1

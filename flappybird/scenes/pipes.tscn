@@ -1,45 +1,45 @@
 [gd_scene format=3 uid="uid://b85abq8dr7cms"]
 
 [ext_resource type="Script" uid="uid://watsfvpl0i8j" path="res://scripts/pipes.gd" id="1_3ahhd"]
-[ext_resource type="Texture2D" uid="uid://ccuxvjj08wkhy" path="res://Assets/Flappy Bird Assets/Tiles/Style 1/PipeStyle1.png" id="1_f17p0"]
+[ext_resource type="Texture2D" uid="uid://cfvbl5trihs3v" path="res://Assets/pipe.png" id="2_3ahhd"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq8d"]
-size = Vector2(32, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hyap7"]
+size = Vector2(67.14279, 525.7145)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eg0p3"]
-size = Vector2(28, 47)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_irt5y"]
+size = Vector2(81.42858, 31.42855)
 
 [node name="pipes" type="Area2D" unique_id=1496068190]
-position = Vector2(186, 737.00006)
-scale = Vector2(4, 6)
+position = Vector2(222, 844)
 script = ExtResource("1_3ahhd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2099759049]
-texture = ExtResource("1_f17p0")
+position = Vector2(0.5, 27.499992)
+texture = ExtResource("2_3ahhd")
 region_enabled = true
-region_rect = Rect2(0, 0, 31.93386, 62.73169)
+region_rect = Rect2(-1.9521217, -4.540657, 81.638794, 567.4379)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=879135908]
-position = Vector2(0, -23)
-shape = SubResource("RectangleShape2D_ogq8d")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1129581300]
+position = Vector2(-4.5776367e-05, 39.50006)
+shape = SubResource("RectangleShape2D_hyap7")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1970382208]
-position = Vector2(0, 7.5)
-shape = SubResource("RectangleShape2D_eg0p3")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2136488410]
+position = Vector2(1.5, -232.5)
+shape = SubResource("RectangleShape2D_irt5y")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=4557517]
-position = Vector2(3.8146973e-06, -91.50001)
-rotation = -3.1415925
-texture = ExtResource("1_f17p0")
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1143905183]
+position = Vector2(0.5, -797.5)
+texture = ExtResource("2_3ahhd")
+flip_v = true
 region_enabled = true
-region_rect = Rect2(0, 0, 31.93386, 62.73169)
+region_rect = Rect2(-1.9521217, -4.540657, 81.638794, 567.4379)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=2078308425]
-position = Vector2(3.8146973e-06, -68.50001)
-shape = SubResource("RectangleShape2D_ogq8d")
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1727564120]
+position = Vector2(0.5, -811.50006)
+shape = SubResource("RectangleShape2D_hyap7")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1380025906]
-position = Vector2(3.8146973e-06, -99.50001)
-shape = SubResource("RectangleShape2D_eg0p3")
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1168921239]
+position = Vector2(0.5, -535.50006)
+shape = SubResource("RectangleShape2D_irt5y")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
